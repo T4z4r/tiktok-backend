@@ -45,4 +45,11 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+        public function videos() { return $this->hasMany(Video::class); }
+    public function likes() { return $this->hasMany(Like::class); }
+    public function bookmarks() { return $this->hasMany(Bookmark::class); }
+    public function followers() { return $this->hasMany(Follow::class, 'followed_id'); }
+    public function following() { return $this->hasMany(Follow::class, 'follower_id'); }
+
 }
